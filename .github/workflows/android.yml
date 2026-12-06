@@ -11,6 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract ZIP
+        run: |
+          unzip -o eefcall.zip -d project
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -22,9 +26,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - run: gradle assembleDebug
+      - name: Build APK
+        run: |
+          cd project
+          gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: My-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          name: EFecall-APK
+          path: project/**/build/outputs/apk/debug/*.apk
